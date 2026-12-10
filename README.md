@@ -2,6 +2,11 @@
 
 Production-ready multi-class news categorization system built on the FlipItNews dataset (2,225 articles across `Business`, `Entertainment`, `Politics`, `Sports`, and `Technology`).
 
+## Live Deployments
+- **Web UI (Vercel):** https://flipitnews-web.vercel.app/
+- **REST API (Render):** https://flipitnews-api.onrender.com/
+- **Swagger API Docs:** https://flipitnews-api.onrender.com/docs
+
 ## Architecture Overview
 
 - **NLP Preprocessing (`src/preprocessing.py`):** Non-letter removal, tokenization, stopword filtering, and lemmatization with offline-safe fallbacks.
