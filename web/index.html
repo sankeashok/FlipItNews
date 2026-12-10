@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlipItNews AI — NLP Article Classifier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">FN</div>
+        <div>
+          <h1>FlipItNews AI</h1>
+          <p class="subtitle">Multi-Class News Categorization • MLOps Production UI</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="api-badge" id="apiStatusBadge">
+          <span class="dot" id="apiStatusDot"></span>
+          <span id="apiStatusText">Checking API...</span>
+        </div>
+        <div class="api-input-group">
+          <label for="apiUrlInput" class="sr-only">API Base URL</label>
+          <input
+            id="apiUrlInput"
+            type="url"
+            value="https://flipitnews-api.onrender.com"
+            placeholder="https://flipitnews-api.onrender.com"
+            spellcheck="false"
+          />
+          <button type="button" id="reconnectBtn" class="btn-ghost">Ping</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="sample-bar">
+      <span class="sample-label">Try a sample article:</span>
+      <div class="sample-pills" id="samplePills">
+        <button type="button" class="pill active" data-category="Business">Business</button>
+        <button type="button" class="pill" data-category="Technology">Technology</button>
+        <button type="button" class="pill" data-category="Sports">Sports</button>
+        <button type="button" class="pill" data-category="Politics">Politics</button>
+        <button type="button" class="pill" data-category="Entertainment">Entertainment</button>
+      </div>
+    </section>
+
+    <section class="grid-two">
+      <!-- Input Card -->
+      <div class="card">
+        <div class="card-header">
+          <h2>Article Input</h2>
+          <span class="meta-text" id="wordCount">0 words</span>
+        </div>
+
+        <textarea
+          id="articleInput"
+          rows="10"
+          placeholder="Paste a news article (minimum 10 characters)..."
+        ></textarea>
+
+        <div class="card-actions">
+          <button type="button" id="clearBtn" class="btn-ghost">Clear</button>
+          <button type="button" id="classifyBtn" class="btn-primary">
+            <span id="classifyBtnText">Classify Article</span>
+            <span class="shortcut-hint">Ctrl + Enter</span>
+          </button>
+        </div>
+
+        <p class="error-banner hidden" id="errorBanner"></p>
+      </div>
+
+      <!-- Prediction Card -->
+      <div class="card">
+        <div class="card-header">
+          <h2>Prediction Results</h2>
+          <span class="meta-text" id="latencyBadge">—</span>
+        </div>
+
+        <div id="emptyState" class="empty-state">
+          <p>Click <strong>Classify Article</strong> to run live NLP inference against the FastAPI endpoint.</p>
+        </div>
+
+        <div id="resultPanel" class="result-panel hidden">
+          <div class="kpi-row">
+            <div class="kpi-box">
+              <span class="kpi-label">Predicted Category</span>
+              <span class="kpi-value category-tag" id="predCategory">—</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">Confidence</span>
+              <span class="kpi-value" id="predConfidence">—</span>
+            </div>
+          </div>
+
+          <div class="model-meta">
+            Served by <code id="predModelName">—</code>
+          </div>
+
+          <div class="prob-section">
+            <h3>Class Probabilities</h3>
+            <div id="probBars" class="prob-bars"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MLflow Leaderboard -->
+    <section class="card leaderboard-card">
+      <div class="card-header">
+        <div>
+          <h2>MLflow Model Benchmark Leaderboard</h2>
+          <p class="subtitle">All 8 BoW &amp; TF-IDF experiments tracked in MLflow</p>
+        </div>
+        <button type="button" id="refreshMetricsBtn" class="btn-ghost">Refresh</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Run Name</th>
+              <th>Vectorizer</th>
+              <th>Classifier</th>
+              <th>Accuracy</th>
+              <th>Precision</th>
+              <th>Recall</th>
+              <th>F1 (Weighted)</th>
+              <th>Train Time</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboardBody">
+            <tr>
+              <td colspan="8" class="table-loading">Loading benchmark metrics from API...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <span>FlipItNews MLOps • FastAPI + MLflow + Docker + Vercel</span>
+    <a href="https://github.com/sankeashok/FlipItNews" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

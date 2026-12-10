@@ -6,6 +6,7 @@ from typing import Any
 
 import joblib
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from src.config import METRICS_PATH, MODEL_PATH
@@ -39,6 +40,14 @@ app = FastAPI(
     description="Categorizes news articles into Business, Entertainment, Politics, Sports, or Technology.",
     version="1.0.0",
     lifespan=lifespan,
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 
