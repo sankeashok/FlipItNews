@@ -96,6 +96,22 @@ def _predict_single(raw_text: str) -> PredictionResponse:
     )
 
 
+@app.get("/")
+def root() -> dict[str, Any]:
+    """Return service overview and available endpoints."""
+    return {
+        "service": "FlipItNews NLP Classification API",
+        "status": "running",
+        "endpoints": {
+            "docs": "/docs",
+            "health": "/health",
+            "model_info": "/model-info",
+            "predict": "/predict",
+            "predict_batch": "/predict/batch",
+        },
+    }
+
+
 @app.get("/health")
 def health_check() -> dict[str, Any]:
     """Return service health and model readiness."""
