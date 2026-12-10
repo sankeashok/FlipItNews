@@ -1,0 +1,146 @@
+{
+  "best_model": {
+    "run_name": "TFIDF_NaiveBayes",
+    "vectorizer": "TFIDF",
+    "classifier": "NaiveBayes",
+    "accuracy": 0.9767,
+    "precision": 0.9772,
+    "recall": 0.9767,
+    "f1_weighted": 0.9767,
+    "train_time_seconds": 0.551,
+    "classes": [
+      "Business",
+      "Entertainment",
+      "Politics",
+      "Sports",
+      "Technology"
+    ],
+    "classification_report": {
+      "Business": {
+        "precision": 0.9612403100775194,
+        "recall": 0.96875,
+        "f1-score": 0.9649805447470817,
+        "support": 128.0
+      },
+      "Entertainment": {
+        "precision": 1.0,
+        "recall": 0.9587628865979382,
+        "f1-score": 0.9789473684210527,
+        "support": 97.0
+      },
+      "Politics": {
+        "precision": 0.944954128440367,
+        "recall": 0.9903846153846154,
+        "f1-score": 0.9671361502347418,
+        "support": 104.0
+      },
+      "Sports": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 128.0
+      },
+      "Technology": {
+        "precision": 0.9795918367346939,
+        "recall": 0.96,
+        "f1-score": 0.9696969696969697,
+        "support": 100.0
+      },
+      "accuracy": 0.9766606822262118,
+      "macro avg": {
+        "precision": 0.9771572550505161,
+        "recall": 0.9755795003965109,
+        "f1-score": 0.9761522066199693,
+        "support": 557.0
+      },
+      "weighted avg": {
+        "precision": 0.9771511179913644,
+        "recall": 0.9766606822262118,
+        "f1-score": 0.9767096248807516,
+        "support": 557.0
+      }
+    }
+  },
+  "all_runs": [
+    {
+      "run_name": "TFIDF_NaiveBayes",
+      "vectorizer": "TFIDF",
+      "classifier": "NaiveBayes",
+      "accuracy": 0.9767,
+      "precision": 0.9772,
+      "recall": 0.9767,
+      "f1_weighted": 0.9767,
+      "train_time_seconds": 0.551
+    },
+    {
+      "run_name": "BoW_NaiveBayes",
+      "vectorizer": "BoW",
+      "classifier": "NaiveBayes",
+      "accuracy": 0.9749,
+      "precision": 0.9755,
+      "recall": 0.9749,
+      "f1_weighted": 0.9749,
+      "train_time_seconds": 0.515
+    },
+    {
+      "run_name": "TFIDF_RandomForest",
+      "vectorizer": "TFIDF",
+      "classifier": "RandomForest",
+      "accuracy": 0.9695,
+      "precision": 0.9698,
+      "recall": 0.9695,
+      "f1_weighted": 0.9694,
+      "train_time_seconds": 1.307
+    },
+    {
+      "run_name": "BoW_RandomForest",
+      "vectorizer": "BoW",
+      "classifier": "RandomForest",
+      "accuracy": 0.9641,
+      "precision": 0.9648,
+      "recall": 0.9641,
+      "f1_weighted": 0.964,
+      "train_time_seconds": 1.709
+    },
+    {
+      "run_name": "TFIDF_KNN",
+      "vectorizer": "TFIDF",
+      "classifier": "KNN",
+      "accuracy": 0.9354,
+      "precision": 0.936,
+      "recall": 0.9354,
+      "f1_weighted": 0.9355,
+      "train_time_seconds": 0.469
+    },
+    {
+      "run_name": "TFIDF_DecisionTree",
+      "vectorizer": "TFIDF",
+      "classifier": "DecisionTree",
+      "accuracy": 0.8492,
+      "precision": 0.8511,
+      "recall": 0.8492,
+      "f1_weighted": 0.8498,
+      "train_time_seconds": 0.982
+    },
+    {
+      "run_name": "BoW_DecisionTree",
+      "vectorizer": "BoW",
+      "classifier": "DecisionTree",
+      "accuracy": 0.8474,
+      "precision": 0.8479,
+      "recall": 0.8474,
+      "f1_weighted": 0.8471,
+      "train_time_seconds": 1.767
+    },
+    {
+      "run_name": "BoW_KNN",
+      "vectorizer": "BoW",
+      "classifier": "KNN",
+      "accuracy": 0.693,
+      "precision": 0.8261,
+      "recall": 0.693,
+      "f1_weighted": 0.701,
+      "train_time_seconds": 0.978
+    }
+  ]
+}

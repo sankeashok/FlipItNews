@@ -1,0 +1,24 @@
+# Python & Virtual Environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# MLflow local tracking & runs
+mlruns/
+mlartifacts/
+mlflow.db
+
+# Generated intermediate data & temporary files
+flipitnews_preprocessed.csv
+_temp/
+*.log
+.DS_Store
+Thumbs.db
+
+# Keep artifacts/metrics.json & model if desired, or ignore heavy binaries
+# Uncomment below if using DVC / remote model registry instead of git:
+# artifacts/*.joblib
